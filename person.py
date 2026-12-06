@@ -12,33 +12,41 @@ class Person(ABC):
         self._address = address       # protected
         self.__login = False          # private
 
-    def get_email(self):
+    @property
+    def email(self):
         return self._email
 
-    def set_email(self, value):
+    @email.setter
+    def email(self, value):
         if not self.is_valid_email(value):
-            raise ValueError("Invalid email address.")
+            raise ValueError("Email address is not valid.")
         self._email = value
 
-    def get_password(self):
-        """The password is never exposed in plain text."""
+    @property
+    def password(self):
+        """The password is never shown in its original form."""
         return "********"
 
-    def set_password(self, value):
+    @password.setter
+    def password(self, value):
         if not value:
-            raise ValueError("Password cannot be empty.")
+            raise ValueError("Password must not be empty.")
         self.__password = value
 
-    def get_address(self):
+    @property
+    def address(self):
         return self._address
 
-    def set_address(self, value):
+    @address.setter
+    def address(self, value):
         self._address = value
 
-    def get_login(self):
+    @property
+    def login(self):
         return self.__login
 
-    def set_login(self, value):
+    @login.setter
+    def login(self, value):
         self.__login = bool(value)
 
     @staticmethod
@@ -50,7 +58,7 @@ class Person(ABC):
         return self.is_valid_email(self._email)
 
     def check_login(self, email, password):
-        """Checks credentials; logs the person in if they are correct."""
+        """Checks the credentials; if correct, logs the person in."""
         if email == self._email and password == self.__password:
             self.__login = True
             return True
@@ -61,4 +69,4 @@ class Person(ABC):
 
     @abstractmethod
     def display_info(self):
-        """Implemented in subclasses."""
+        """Implemented in derived classes."""
